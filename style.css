@@ -164,7 +164,40 @@ textarea {
 }
 
 .hero {
-  padding: 4.5rem 0 3rem;
+  padding: 3.5rem 0 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--muted);
+  transition: color 180ms ease;
+}
+
+.nav-links a:hover {
+  color: white;
 }
 
 .hero-content {
@@ -175,7 +208,7 @@ textarea {
 }
 
 .hero-copy h1 {
-  font-size: clamp(2.5rem, 3vw, 4rem);
+  font-size: clamp(2.7rem, 3vw, 4.4rem);
   margin: 1rem 0;
   line-height: 1.02;
 }
@@ -184,6 +217,29 @@ textarea {
   max-width: 55ch;
   color: var(--muted);
   font-size: 1.05rem;
+}
+
+.hero-image-frame {
+  margin: 2rem 0 1.5rem;
+  max-width: 680px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-image {
+  width: 100%;
+  display: block;
+}
+
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
 .hero-buttons {
@@ -222,24 +278,25 @@ textarea {
 .hero-card {
   padding: 2rem;
   border-radius: 32px;
-  background: linear-gradient(180deg, #ffffff, #f5f7fb);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
 }
 
 .badge {
   display: inline-flex;
   padding: 0.55rem 0.9rem;
   border-radius: 999px;
-  background: rgba(61, 181, 255, 0.12);
-  color: var(--accent-dark);
+  background: rgba(36, 226, 255, 0.12);
+  color: white;
   font-weight: 700;
   margin-bottom: 1rem;
 }
 
 .hero-card h2 {
   margin: 0 0 0.85rem;
-  font-size: 1.6rem;
+  font-size: 1.7rem;
 }
 
 .hero-card p {
@@ -259,18 +316,50 @@ textarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.35rem;
   border-radius: 20px;
-  background: white;
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .stats strong {
   font-size: 1.1rem;
 }
 
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.chip {
+  display: inline-flex;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: rgba(124, 92, 255, 0.14);
+  color: white;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.hero-wave {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: -1px;
+  height: 120px;
+  background: radial-gradient(circle at center, rgba(36, 226, 255, 0.1), transparent 55%);
+}
+
 .section {
   padding: 4rem 0;
+}
+
+.section-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .section-header {
@@ -287,18 +376,79 @@ textarea {
   color: var(--muted);
 }
 
-.cards-grid {
+.cards-grid,
+.feature-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
-.card {
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.gallery-cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card,
+.feature-card,
+.gallery-card {
   padding: 2rem;
   border-radius: 28px;
-  background: white;
-  border: 1px solid var(--border);
-  box-shadow: 0 18px 40px rgba(23, 47, 116, 0.06);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+.card h3,
+.feature-card h3,
+.gallery-card h3 {
+  margin-top: 0;
+}
+
+.card p,
+.feature-card p,
+.gallery-card p {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.feature-card {
+  min-height: 220px;
+}
+
+.gallery-text h2 {
+  margin: 1rem 0;
+}
+
+.gallery-card {
+  position: relative;
+  min-height: 180px;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.gallery-card:hover,
+.feature-card:hover,
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+}
+
+.blue-card {
+  background: linear-gradient(135deg, rgba(35, 95, 255, 0.16), rgba(36, 226, 255, 0.12));
+}
+
+.pink-card {
+  background: linear-gradient(135deg, rgba(161, 79, 255, 0.18), rgba(36, 226, 255, 0.1));
+}
+
+.purple-card {
+  background: linear-gradient(135deg, rgba(124, 92, 255, 0.24), rgba(36, 226, 255, 0.08));
 }
 
 .card h3 {
@@ -311,7 +461,7 @@ textarea {
 }
 
 .showcase {
-  background: linear-gradient(180deg, rgba(51, 102, 255, 0.06), transparent 45%);
+  background: linear-gradient(180deg, rgba(51, 102, 255, 0.12), transparent 45%);
 }
 
 .showcase-grid {
@@ -408,9 +558,9 @@ textarea {
   gap: 1rem;
   padding: 2rem;
   border-radius: 32px;
-  background: white;
-  border: 1px solid var(--border);
-  box-shadow: 0 24px 70px rgba(23, 47, 116, 0.08);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
 }
 
 .contact-card label {
@@ -425,8 +575,8 @@ textarea {
   width: 100%;
   padding: 1rem 1.1rem;
   border-radius: 18px;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  background: #f7f9ff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text);
   outline: none;
 }
@@ -434,7 +584,7 @@ textarea {
 .contact-card input:focus,
 .contact-card textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(51, 102, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.1);
 }
 
 .footer {

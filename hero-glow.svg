@@ -1,0 +1,20 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#24e2ff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="40" y="40" width="720" height="420" rx="48" fill="url(#g1)" filter="url(#glow)" opacity="0.65"/>
+  <circle cx="220" cy="180" r="72" fill="#ffffff" opacity="0.12"/>
+  <circle cx="560" cy="300" r="108" fill="#ffffff" opacity="0.08"/>
+  <path d="M160 380 C240 260 380 240 480 320 S680 420 740 340" fill="none" stroke="#ffffff" stroke-width="12" opacity="0.2" stroke-linecap="round"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="52" fill="white" opacity="0.96">NEON</text>
+</svg>
